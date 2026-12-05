@@ -97,11 +97,6 @@
       });
   });
 
-  var sticky = $('.sticky');
-  addEventListener('scroll', function () {
-    var d = $('#demo').getBoundingClientRect();
-    sticky.classList.toggle('show', scrollY > 600 && d.top > innerHeight);
-  }, { passive: true });
 
   /* Cookies: se guarda la elección. Cualquier medición o píxel que se sume debe cargarse solo si
      el consentimiento lo permite (leer localStorage melray_consent o el evento "melray:consent"). */
