@@ -226,3 +226,5 @@ body:has(.pop:not([hidden])) .sticky,body:has(.cookies:not([hidden])) .sticky{di
 
 .price{white-space:nowrap;font-size:30px;letter-spacing:-.02em}.price small{font-size:14px;font-weight:600;letter-spacing:0;margin-right:5px}
 #c-mon{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#14171a;font:inherit}
+
+@media (max-width:620px){.mant{margin-top:20px;padding:16px 18px;gap:8px 24px;border-radius:16px}.mant>div{flex-basis:100%;min-width:0}.mant .eyebrow{font-size:11px;margin:0}.mant h3{font-size:15px;line-height:1.35;margin:4px 0 0}.mant p{font-size:12px;margin:0}.mant strong{font-size:20px}}
