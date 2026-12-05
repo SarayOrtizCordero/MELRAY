@@ -272,3 +272,9 @@ body.bajo .burger{visibility:visible;width:44px;flex-basis:44px}
 /* cómo trabajamos: línea y «paso» en rojo; blanco, con un tostado leve en el que se está mirando */
 .steps li span{color:var(--red)}
 .steps li:hover,.steps li.on{transform:none;border-top-color:var(--red);background:#fdf1e2;box-shadow:0 14px 28px -24px rgba(20,23,26,.35)}
+
+/* comparativa en celular: la primera columna queda fija al deslizar */
+@media (max-width:780px){
+.tabla th,.tabla td{padding:13px 10px;font-size:14px;vertical-align:top}
+.tabla tr>th:first-child{position:sticky;left:0;z-index:2;width:122px;min-width:122px;max-width:122px;background:var(--card);box-shadow:1px 0 0 var(--line),8px 0 12px -10px rgba(20,23,26,.35)}
+}
