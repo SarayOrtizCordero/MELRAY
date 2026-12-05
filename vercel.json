@@ -1,5 +1,8 @@
 {
   "rewrites": [
+    { "source": "/webs-para-hoteles", "destination": "/webs-para-hoteles.html" },
+    { "source": "/webs-para-cabanas", "destination": "/webs-para-cabanas.html" },
+    { "source": "/webs-para-villas", "destination": "/webs-para-villas.html" },
     {
       "source": "/cookies.html",
       "destination": "/pages/cookies.html"

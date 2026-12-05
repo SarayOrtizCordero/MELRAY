@@ -46,10 +46,11 @@
   });
 
   function calc() {
+    if (!$('#c-noches')) return;
     var n = +$('#c-noches').value || 0, p = +$('#c-precio').value || 0, c = +$('#c-com').value || 0;
     $('#c-res').textContent = Math.round(n * p * c / 100 * 12).toLocaleString('es-AR');
   }
-  ['#c-noches', '#c-precio', '#c-com'].forEach(function (s) { $(s).addEventListener('input', calc); });
+  ['#c-noches', '#c-precio', '#c-com'].forEach(function (s) { if ($(s)) $(s).addEventListener('input', calc); });
   calc();
 
   var form = $('#funnel'), step = 1, ans = {}, plan = '';

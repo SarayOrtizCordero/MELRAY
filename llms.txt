@@ -22,7 +22,7 @@ La demo, en 48 horas hábiles. La web esencial puede estar publicada en hasta 15
 Las OTAs te ayudan a que te descubran. Tu web muestra todo tu alojamiento y recibe consultas sin comisión, así cada vez dependés menos de ellas.
 
 ### Ya tengo una web. ¿La pueden renovar?
-Sí. La renovamos para que se vea bien en el celular, con tus datos al día y un botón claro para consultar o reservar. En la demo la podés comparar con la de hoy.
+Sí. La renovamos para que se use cómoda en el celular, con tus datos al día y un botón claro para consultar o reservar. En la demo la podés comparar con la de hoy.
 
 ### ¿Cuánto tiempo mío necesita?
 Nos pasás el material y del resto nos encargamos. Vos revisás en cada tanda de ajustes.
@@ -41,3 +41,8 @@ Sí. En la completa los cambiás vos desde tu panel, junto con las fotos y los t
 - WhatsApp: +34 644 88 81 44
 - Correo: melray@melraysystems.com
 - Instagram: https://www.instagram.com/melray.systems/
+
+## Páginas
+- [Diseño web para hoteles y hostels](https://www.melraysystems.com/webs-para-hoteles): ¿Cada reserva te llega por una OTA con comisión? Diseñamos webs para hoteles y hostels que traen consultas y reservas directas. Demo gratis en 48 horas.
+- [Diseño web para cabañas, casas y departamentos](https://www.melraysystems.com/webs-para-cabanas): ¿Mandás las mismas fotos todo el día y los portales se llevan comisión? Webs para cabañas, casas y departamentos con consultas directas. Demo gratis.
+- [Visitas virtuales para villas y propiedades](https://www.melraysystems.com/webs-para-villas): Visitas virtuales con recorridos 3D, renders y mapa para propiedades en alquiler o venta. Auditoría en llamada.
