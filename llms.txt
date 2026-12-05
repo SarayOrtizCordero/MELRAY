@@ -1,0 +1,43 @@
+# Melray
+
+> Estudio de diseño web para alojamientos turísticos (hoteles pequeños y medianos, hostels, cabañas, casas, departamentos, villas) y propiedades en alquiler o venta. Atiende en español a Argentina, España y Latinoamérica.
+
+## Servicios y precios
+- Web esencial: 670 EUR. Una página interactiva de hasta 7 secciones, botón de reserva o consulta, WhatsApp, mapa, SEO. Hasta 15 días.
+- Web completa: 997 EUR. Hasta 10 páginas, diseño a medida, reservas o solicitud de visita, conexión con motor de reservas o Stripe si lo permiten, panel para fotos, textos y precios, SEO y GEO. Hasta 30 días.
+- Web a medida: a cotizar. Recorridos 3D o renders, animaciones avanzadas, varios idiomas, integraciones.
+- Mantenimiento opcional: 57 EUR por cambio o 77 EUR al mes con 2 cambios.
+
+## Cómo trabaja
+Demo gratuita en 48 horas hábiles; se decide después de verla. 15 días de garantía técnica.
+
+## Preguntas frecuentes
+### ¿La demo tiene costo?
+No. En 48 horas hábiles te mostramos gratis cómo quedaría tu web, y con eso decidís si la armamos juntos.
+
+### ¿En cuánto tiempo puedo tener mi web?
+La demo, en 48 horas hábiles. La web esencial puede estar publicada en hasta 15 días y la completa en hasta 30, para que empiece a trabajar en esta temporada.
+
+### ¿Cómo se complementa con Booking y Airbnb?
+Las OTAs te ayudan a que te descubran. Tu web muestra todo tu alojamiento y recibe consultas sin comisión, así cada vez dependés menos de ellas.
+
+### Ya tengo una web. ¿La pueden renovar?
+Sí. La renovamos para que se vea bien en el celular, con tus datos al día y un botón claro para consultar o reservar. En la demo la podés comparar con la de hoy.
+
+### ¿Cuánto tiempo mío necesita?
+Nos pasás el material y del resto nos encargamos. Vos revisás en cada tanda de ajustes.
+
+### ¿Puedo pedir cambios?
+Sí. Primero ves la demo y después tenés 2 tandas de ajustes en la esencial y 3 en la completa.
+
+### ¿Puedo conectar mi motor de reservas?
+En la completa conectamos tu motor de reservas o Stripe, si la herramienta lo permite. Lo revisamos antes de empezar.
+
+### ¿Voy a poder cambiar precios y fotos?
+Sí. En la completa los cambiás vos desde tu panel, junto con las fotos y los textos. En la esencial los actualizamos nosotros con el mantenimiento opcional.
+
+## Contacto
+- Web: https://www.melraysystems.com/
+- WhatsApp: +34 644 88 81 44
+- Correo: melray@melraysystems.com
+- Instagram: https://www.instagram.com/melray.systems/
