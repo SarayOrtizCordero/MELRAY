@@ -84,7 +84,7 @@
       err.textContent = 'Completá tu nombre, el de tu propiedad, WhatsApp, un correo válido y tu Instagram, web o enlace a tus fotos y videos.'; return;
     }
     err.textContent = ''; $('#enviar').disabled = true;
-    var detalle = 'Propiedad: ' + v('negocio') + ' · Tiene: ' + (ans.tipo || '-') + ' · Web hoy: ' + (ans.web || '-') + ' · Quiere consultas: ' + (ans.cuando || '-') + (plan ? ' · Plan que miró: ' + plan : '');
+    var detalle = 'Propiedad: ' + v('negocio') + ' · Tiene: ' + (ans.tipo || '-') + ' · Web hoy: ' + (ans.web || '-') + ' · Quiere consultas: ' + (ans.cuando || '-') + (plan ? ' · Plan que miró: ' + plan : '') + ' · Novedades por correo: ' + (form.elements.novedades.checked ? 'SÍ, aceptó' : 'no');
     var data = { origen: 'demo', nombre: v('nombre'), negocio: v('negocio'), telefono: v('telefono'), email: v('email'), instagram: v('instagram'), web: '', detalle: detalle, empresa_web: v('empresa_web') };
     var ctrl = new AbortController(), t = setTimeout(function () { ctrl.abort(); }, 10000);
     fetch('/api/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ctrl.signal })
