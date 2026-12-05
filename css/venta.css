@@ -261,3 +261,13 @@ body.bajo .burger{visibility:visible;width:44px;flex-basis:44px}
 }
 
 @media (max-width:360px){.nav>.btn{padding:9px 12px;font-size:12px}.brand{font-size:18px}}
+
+/* testimonios en celular: sin logo, título en negrita y comentario en cursiva más chico */
+@media (max-width:780px){
+#opiniones img{display:none}
+#opiniones .eyebrow{font-size:15px;font-weight:800;text-align:center;color:var(--red);letter-spacing:.04em}
+#opiniones blockquote{font-size:17px;font-weight:400;font-style:italic;line-height:1.55;letter-spacing:0;text-align:center}
+#opiniones figure{min-height:14em}
+#opiniones figcaption{font-size:13px;text-align:center}
+#opiniones .dots{justify-content:center}
+}
