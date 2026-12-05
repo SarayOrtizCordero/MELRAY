@@ -7,6 +7,11 @@
     document.body.classList.toggle('bajo', bajo);
     if (!bajo) abrir(false);
   };
+  /* El logo en su propia página vuelve arriba del todo, con la franja a la vista */
+  document.querySelector('.brand').addEventListener('click', function (e) {
+    if (this.pathname !== location.pathname) return;
+    e.preventDefault(); history.replaceState(null, '', location.pathname); scrollTo({ top: 0, behavior: 'smooth' });
+  });
   boton.addEventListener('click', function () { abrir(panel.hidden); });
   panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') abrir(false); });
   addEventListener('scroll', mirar, { passive: true });
