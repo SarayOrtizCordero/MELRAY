@@ -3,10 +3,10 @@
 > Estudio de diseño web para alojamientos turísticos (hoteles pequeños y medianos, hostels, cabañas, casas, departamentos, villas) y propiedades en alquiler o venta. Atiende en español a Argentina, España y Latinoamérica.
 
 ## Servicios y precios
-- Web esencial: 670 EUR. Una página interactiva de hasta 7 secciones, botón de reserva o consulta, WhatsApp, mapa, SEO. Hasta 15 días.
-- Web completa: 997 EUR. Hasta 10 páginas, diseño a medida, reservas o solicitud de visita, conexión con motor de reservas o Stripe si lo permiten, panel para fotos, textos y precios, SEO y GEO. Hasta 30 días.
-- Web a medida: a cotizar. Recorridos 3D o renders, animaciones avanzadas, varios idiomas, integraciones.
-- Mantenimiento opcional: 57 EUR por cambio o 77 EUR al mes con 2 cambios.
+- Web esencial: 770 USD. Una página interactiva de hasta 7 secciones, botón de reserva o consulta, WhatsApp, mapa, SEO. Hasta 15 días.
+- Web completa: 1290 USD. Hasta 10 páginas, diseño a medida, reservas o solicitud de visita, conexión con motor de reservas o Stripe si lo permiten, panel para fotos, textos y precios, SEO y GEO. Hasta 30 días.
+- Web a medida: Desde 1900 USD, a cotizar. Recorridos 3D o renders, animaciones avanzadas, varios idiomas, integraciones.
+- Mantenimiento opcional: 57 USD por cambio o 77 USD al mes con 2 cambios.
 
 ## Cómo trabaja
 Demo gratuita en 48 horas hábiles; se decide después de verla. 15 días de garantía técnica.

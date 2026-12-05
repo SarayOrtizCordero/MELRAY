@@ -54,10 +54,11 @@
     <p>Poné tus números. El cálculo usa solo lo que escribís.</p>
   </div>
   <div class="card">
+    <label>Moneda<select id="c-mon"><option value="USD">Dólares (USD)</option><option value="EUR">Euros (EUR)</option><option value="ARS">Pesos argentinos (ARS)</option><option value="MXN">Pesos mexicanos (MXN)</option><option value="COP">Pesos colombianos (COP)</option></select></label>
     <label>Noches reservadas por portal al mes<input type="number" id="c-noches" min="0" value="20" inputmode="numeric"></label>
     <label>Precio promedio por noche<input type="number" id="c-precio" min="0" value="100" inputmode="numeric"></label>
     <label>Comisión del portal (%)<input type="number" id="c-com" min="0" max="40" value="15" inputmode="decimal"></label>
-    <p class="res">Se van <strong id="c-res">3.600</strong> al año en comisiones.</p>
+    <p class="res">Se van <strong id="c-res">USD 3.600</strong> al año en comisiones.</p>
     <p class="small">Con una web propia, las reservas que te llegan directo no pagan esa comisión. Cuántas serán depende de cada alojamiento.</p>
   </div>
 </section>

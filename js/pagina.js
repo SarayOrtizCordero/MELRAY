@@ -29,8 +29,14 @@
   var calc = function () {
     if (!$('#c-noches')) return;
     var n = +$('#c-noches').value || 0, p = +$('#c-precio').value || 0, c = +$('#c-com').value || 0;
-    $('#c-res').textContent = Math.round(n * p * c / 100 * 12).toLocaleString('es-AR');
+    $('#c-res').textContent = $('#c-mon').value + ' ' + Math.round(n * p * c / 100 * 12).toLocaleString('es-AR');
   };
+  /* Al cambiar de moneda se pone un precio de ejemplo, salvo que ya hayan escrito el suyo. */
+  var EJEMPLO = { USD: 100, EUR: 100, ARS: 100000, MXN: 1800, COP: 350000 }, propio = false;
+  if ($('#c-mon')) {
+    $('#c-precio').addEventListener('input', function () { propio = true; });
+    $('#c-mon').addEventListener('change', function () { if (!propio) $('#c-precio').value = EJEMPLO[this.value]; calc(); });
+  }
   ['#c-noches', '#c-precio', '#c-com'].forEach(function (s) { if ($(s)) $(s).addEventListener('input', calc); });
   calc();
 })();
