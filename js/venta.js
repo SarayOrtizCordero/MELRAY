@@ -134,4 +134,6 @@
       }
     });
   }, { passive: true });
+  /* El menú del celular se cierra al elegir una opción */
+  document.querySelectorAll('#menu a').forEach(function (a) { a.addEventListener('click', function () { document.getElementById('menu').open = false; }); });
 })();
