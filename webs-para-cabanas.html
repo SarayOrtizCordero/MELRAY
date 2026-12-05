@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Diseño web para cabañas, casas y departamentos", "url": "https://www.melraysystems.com/webs-para-cabanas", "provider": {"@type": "Organization", "name": "Melray", "url": "https://www.melraysystems.com/"}, "areaServed": ["Argentina", "España", "Latinoamérica"]}]}</script>
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="/css/venta.css">
+<link rel="stylesheet" href="/css/venta.css?v=3">
 </head>
 <body class="tipo">
 
@@ -23,8 +23,10 @@
   <a class="brand" href="/"><img src="/assets/logo-llama.png" alt="" width="34" height="34"><b>melray</b></a>
   <nav aria-label="Secciones"><a href="/webs-para-hoteles">Hoteles y hostels</a><a href="/webs-para-cabanas">Cabañas y casas</a><a href="/webs-para-villas">Villas y propiedades</a><a href="/#planes">Planes</a></nav>
   <a class="btn btn--s" href="/#demo">Quiero mi demo</a>
-  <details class="menu" id="menu"><summary aria-label="Menú"><i></i></summary><div><a href="/">Inicio</a><a href="/webs-para-hoteles">Hoteles y hostels</a><a href="/webs-para-cabanas">Cabañas y casas</a><a href="/webs-para-villas">Villas y propiedades</a><a href="/#planes">Planes</a></div></details>
+  <button type="button" class="burger" id="burger" aria-label="Menú" aria-expanded="false" aria-controls="panel"><span></span><span></span><span></span></button>
+  <div class="panel" id="panel" hidden><a href="/webs-para-hoteles">Hoteles y hostels</a><a href="/webs-para-cabanas">Cabañas y casas</a><a href="/webs-para-villas">Villas y propiedades</a><a href="/#planes">Planes</a></div>
 </header>
+<nav class="atajos" id="atajos" aria-label="Tipos de web"><a href="/webs-para-hoteles">Hoteles y hostels</a><a href="/webs-para-cabanas">Cabañas y casas</a><a href="/webs-para-villas">Villas y propiedades</a><a href="/#planes">Planes</a></nav>
 
 <main id="top">
 
@@ -100,6 +102,7 @@
   <div class="ck-b"><button class="btn btn--s" type="button" id="ck-all">Aceptar todas</button><button class="btn btn--s btn--ghost" type="button" id="ck-some">Elegir algunas</button><button class="btn btn--s btn--ghost" type="button" id="ck-no">Rechazar</button></div>
 </div>
 <button type="button" class="ck-link" id="ck-open">Preferencias de cookies</button>
-<script src="/js/pagina.js"></script>
+<script src="/js/pagina.js?v=3"></script>
+<script src="/js/menu.js?v=3"></script>
 </body>
 </html>

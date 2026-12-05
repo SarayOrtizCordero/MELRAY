@@ -228,12 +228,7 @@ body:has(.pop:not([hidden])) .sticky,body:has(.cookies:not([hidden])) .sticky{di
 @media (max-width:620px){.mant{margin-top:20px;padding:16px 18px;gap:8px 24px;border-radius:16px}.mant>div{flex-basis:100%;min-width:0}.mant .eyebrow{font-size:11px;margin:0}.mant h3{font-size:15px;line-height:1.35;margin:4px 0 0}.mant p{font-size:12px;margin:0}.mant strong{font-size:20px}}
 
 .pie{display:flex;flex-wrap:wrap;gap:10px 22px;width:100%;font-weight:600;color:var(--ink)}.pie a{text-decoration:none}
-.menu{display:none}
-@media (max-width:780px){.nav{gap:10px}.nav>.btn{margin-left:auto}.menu{display:block;flex:none}.menu summary{list-style:none;cursor:pointer;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card)}.menu summary::-webkit-details-marker{display:none}.menu i,.menu i::before,.menu i::after{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);content:""}.menu i{position:relative}.menu i::before,.menu i::after{position:absolute;left:0}.menu i::before{top:-6px}.menu i::after{top:6px}.menu[open] i{background:transparent}.menu[open] i::before{top:0;transform:rotate(45deg)}.menu[open] i::after{top:0;transform:rotate(-45deg)}.menu>div{position:absolute;left:0;right:0;top:100%;display:flex;flex-direction:column;padding:4px 20px 14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(20,23,26,.35)}.menu>div a{padding:13px 0;border-bottom:1px solid var(--line);font-weight:600;text-decoration:none}.menu>div a:last-child{border-bottom:0}}
 
-/* el menú del celular no hereda el estilo de las preguntas frecuentes */
-details.menu,details.menu:hover,details.menu[open]{background:none;border:0;border-radius:0;padding:0;margin:0;box-shadow:none;transform:none}
-.menu summary{display:grid;padding:0;color:var(--ink)}.menu summary::after{display:none}.menu[open] summary{color:var(--ink)}.menu[open] p{animation:none}
 
 /* páginas por tipo: tarjetas con color, nada de blanco liso */
 .tipo .card:not(.antes):not(.despues),.tipo .ruta li:not(.mal):not(.bien){background:linear-gradient(160deg,#fff 25%,#ffe9d6);border:2px solid rgba(251,123,21,.45);box-shadow:0 22px 44px -24px rgba(223,51,20,.55)}
@@ -246,3 +241,23 @@ details.menu,details.menu:hover,details.menu[open]{background:none;border:0;bord
 .tipo .card.antes h3,.tipo .card.antes li::before{color:#df3314}
 .tipo .card.despues{border:2px solid #1f9d55;background:linear-gradient(160deg,#fff 20%,#ddf4e6);box-shadow:0 22px 44px -26px rgba(31,157,85,.65)}
 .tipo .card.despues h3,.tipo .card.despues li::before{color:#1f9d55}
+
+/* menú del celular: atajos arriba del todo y hamburguesa al bajar */
+.burger,.atajos,.panel{display:none}
+@media (max-width:780px){
+.nav{gap:10px}.nav>.btn{margin-left:auto}
+.atajos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 14px 0}
+.atajos a{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:var(--card)}
+.burger{display:block;position:relative;flex:0 0 44px;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--or));cursor:pointer;-webkit-appearance:none;appearance:none;visibility:hidden;width:0;flex-basis:0;overflow:hidden}
+body.bajo .burger{visibility:visible;width:44px;flex-basis:44px}
+.burger span{position:absolute;left:13px;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s,top .25s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.burger[aria-expanded="true"] span:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:21px;transform:rotate(-45deg)}
+.panel{display:flex;flex-direction:column;gap:10px;position:absolute;left:0;right:0;top:100%;padding:18px 20px 22px;background:var(--bg);border-bottom:2px solid var(--or);border-radius:0 0 26px 26px;box-shadow:0 30px 50px -24px rgba(20,23,26,.4)}
+.panel[hidden]{display:none}
+.panel a{display:block;text-align:center;padding:14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none}
+}
+
+@media (max-width:360px){.nav>.btn{padding:9px 12px;font-size:12px}.brand{font-size:18px}}

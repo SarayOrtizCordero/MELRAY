@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "ProfessionalService"], "@id": "https://www.melraysystems.com/#melray", "name": "Melray", "url": "https://www.melraysystems.com/", "logo": "https://www.melraysystems.com/assets/logo-llama-640.png", "image": "https://www.melraysystems.com/assets/og.jpg", "description": "Estudio de diseño web para alojamientos turísticos y propiedades en alquiler o venta.", "telephone": "+34644888144", "email": "melray@melraysystems.com", "sameAs": ["https://www.instagram.com/melray.systems/"], "areaServed": ["Argentina", "España", "Latinoamérica"], "availableLanguage": "es", "knowsAbout": ["diseño web para hoteles", "web para cabañas", "reservas directas", "SEO", "GEO"], "makesOffer": [{"@type": "Offer", "price": 770, "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Web esencial para alojamientos", "description": "Una página interactiva de hasta 7 secciones, lista en hasta 15 días."}}, {"@type": "Offer", "price": 1290, "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Web completa para alojamientos", "description": "Hasta 10 páginas, reservas o solicitud de visita, SEO y GEO, lista en hasta 30 días."}}]}, {"@type": "WebSite", "url": "https://www.melraysystems.com/", "name": "Melray", "inLanguage": "es", "publisher": {"@id": "https://www.melraysystems.com/#melray"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿La demo tiene costo?", "acceptedAnswer": {"@type": "Answer", "text": "No. En 48 horas hábiles te mostramos gratis cómo quedaría tu web, y con eso decidís si la armamos juntos."}}, {"@type": "Question", "name": "¿En cuánto tiempo puedo tener mi web?", "acceptedAnswer": {"@type": "Answer", "text": "La demo, en 48 horas hábiles. La web esencial puede estar publicada en hasta 15 días y la completa en hasta 30, para que empiece a trabajar en esta temporada."}}, {"@type": "Question", "name": "¿Cómo se complementa con Booking y Airbnb?", "acceptedAnswer": {"@type": "Answer", "text": "Las OTAs te ayudan a que te descubran. Tu web muestra todo tu alojamiento y recibe consultas sin comisión, así cada vez dependés menos de ellas."}}, {"@type": "Question", "name": "Ya tengo una web. ¿La pueden renovar?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La renovamos para que se use cómoda en el celular, con tus datos al día y un botón claro para consultar o reservar. En la demo la podés comparar con la de hoy."}}, {"@type": "Question", "name": "¿Cuánto tiempo mío necesita?", "acceptedAnswer": {"@type": "Answer", "text": "Nos pasás el material y del resto nos encargamos. Vos revisás en cada tanda de ajustes."}}, {"@type": "Question", "name": "¿Puedo pedir cambios?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Primero ves la demo y después tenés 2 tandas de ajustes en la esencial y 3 en la completa."}}, {"@type": "Question", "name": "¿Puedo conectar mi motor de reservas?", "acceptedAnswer": {"@type": "Answer", "text": "En la completa conectamos tu motor de reservas o Stripe, si la herramienta lo permite. Lo revisamos antes de empezar."}}, {"@type": "Question", "name": "¿Voy a poder cambiar precios y fotos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En la completa los cambiás vos desde tu panel, junto con las fotos y los textos. En la esencial los actualizamos nosotros con el mantenimiento opcional."}}]}]}</script>
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="/css/venta.css">
+<link rel="stylesheet" href="/css/venta.css?v=3">
 </head>
 <body>
 
@@ -23,8 +23,10 @@
   <a class="brand" href="#top"><img src="/assets/logo-llama.png" alt="" width="34" height="34"><b>melray</b></a>
   <nav aria-label="Secciones"><a href="/webs-para-hoteles">Hoteles y hostels</a><a href="/webs-para-cabanas">Cabañas y casas</a><a href="/webs-para-villas">Villas y propiedades</a><a href="/#planes">Planes</a></nav>
   <a class="btn btn--s" href="#demo">Quiero mi demo</a>
-  <details class="menu" id="menu"><summary aria-label="Menú"><i></i></summary><div><a href="/">Inicio</a><a href="/webs-para-hoteles">Hoteles y hostels</a><a href="/webs-para-cabanas">Cabañas y casas</a><a href="/webs-para-villas">Villas y propiedades</a><a href="/#planes">Planes</a></div></details>
+  <button type="button" class="burger" id="burger" aria-label="Menú" aria-expanded="false" aria-controls="panel"><span></span><span></span><span></span></button>
+  <div class="panel" id="panel" hidden><a href="/webs-para-hoteles">Hoteles y hostels</a><a href="/webs-para-cabanas">Cabañas y casas</a><a href="/webs-para-villas">Villas y propiedades</a><a href="/#planes">Planes</a></div>
 </header>
+<nav class="atajos" id="atajos" aria-label="Tipos de web"><a href="/webs-para-hoteles">Hoteles y hostels</a><a href="/webs-para-cabanas">Cabañas y casas</a><a href="/webs-para-villas">Villas y propiedades</a><a href="/#planes">Planes</a></nav>
 
 <main id="top">
 
@@ -224,6 +226,7 @@
   <div class="pop-b"><a class="btn btn--s" href="#demo" id="pop-demo">Quiero mi demo</a><a class="pop-wa" href="https://wa.me/34644888144?text=Hola%2C%20quiero%20mi%20demo" target="_blank" rel="noopener">Ir al chat</a></div>
 </aside>
 <button type="button" class="ck-link" id="ck-open">Preferencias de cookies</button>
-<script src="/js/venta.js"></script>
+<script src="/js/venta.js?v=3"></script>
+<script src="/js/menu.js?v=3"></script>
 </body>
 </html>
