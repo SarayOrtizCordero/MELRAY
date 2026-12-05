@@ -18,7 +18,7 @@ ul{list-style:none}
 .btn:hover{transform:translateY(-2px)}
 .btn--ghost{background:transparent;color:var(--red)}
 .btn--s{padding:10px 18px;font-size:14px}
-.hero{text-align:center;padding:clamp(56px,10vw,120px) 20px 72px;background:radial-gradient(60% 55% at 50% 0%,rgba(251,123,21,.22),transparent 70%),radial-gradient(40% 40% at 85% 40%,rgba(223,51,20,.12),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 56px,var(--bg)}
+.hero{text-align:center;padding:clamp(56px,10vw,120px) 20px 72px;background:radial-gradient(60% 55% at 50% 0%,rgba(251,123,21,.22),transparent 70%),radial-gradient(40% 40% at 85% 40%,rgba(223,51,20,.12),transparent 70%),var(--bg)}
 .pill{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:13px;font-weight:600}
 h1,h2,h3,blockquote{line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
 h1{font-size:clamp(42px,8.5vw,92px);margin:22px auto 18px;max-width:11em}
