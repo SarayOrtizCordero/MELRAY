@@ -268,3 +268,7 @@ body.bajo .burger{visibility:visible;width:44px;flex-basis:44px}
 #opiniones figcaption{font-size:13px;text-align:center}
 #opiniones .dots{justify-content:center}
 }
+
+/* cómo trabajamos: línea y «paso» en rojo; blanco, con un tostado leve en el que se está mirando */
+.steps li span{color:var(--red)}
+.steps li:hover,.steps li.on{transform:none;border-top-color:var(--red);background:#fdf1e2;box-shadow:0 14px 28px -24px rgba(20,23,26,.35)}
