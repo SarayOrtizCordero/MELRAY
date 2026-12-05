@@ -174,3 +174,12 @@ body:has(.pop:not([hidden])) .sticky,body:has(.cookies:not([hidden])) .sticky{di
 .wabox h3{font-size:24px}.wabox p{color:var(--mu);margin-bottom:16px}.wabox p b{color:var(--ink)}.wabox .small{margin:10px 0 0}
 .wabtn{background:#1f9d55;border-color:#1f9d55;font-size:18px;padding:19px 34px;animation:late 2.4s ease-in-out infinite}
 @keyframes late{50%{box-shadow:0 0 0 12px rgba(31,157,85,.16)}}
+
+/* diseños más chicos */
+#disenos .grid2{grid-template-columns:repeat(2,minmax(0,260px));justify-content:center}
+#disenos .shot{border-radius:14px}
+#disenos .shot b{padding:10px 12px 0;font-size:13px;line-height:1.35}
+#disenos .shot span{padding:2px 12px 12px;font-size:12px}
+@media (max-width:620px){#disenos .grid2{grid-template-columns:repeat(2,minmax(0,150px));gap:10px}#disenos .shot b{padding:8px 8px 0;font-size:11px}#disenos .shot span{padding:2px 8px 8px;font-size:11px}}
+.wamini a{display:inline-block;margin-top:4px;font-size:14px;font-weight:600;text-decoration:none;color:#1f7a45;border:1.5px solid #1f9d55;border-radius:99px;padding:9px 18px;transition:background .25s,color .25s,transform .25s}
+.wamini a:hover{background:#1f9d55;color:#fff;transform:translateY(-2px)}

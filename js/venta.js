@@ -10,7 +10,8 @@
   ];
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (OPINIONES.length) {
-    var actual = 0, fig = $('#opinion'), dots = $('#op-dots'), pausa = false;
+    var actual = 0, fig = $('#opinion'), dots = $('#op-dots'), reloj;
+    var seguir = function (ms) { clearTimeout(reloj); reloj = setTimeout(function () { ver((actual + 1) % OPINIONES.length); seguir(4500); }, ms); };
     var ver = function (i) {
       actual = i;
       var o = OPINIONES[i];
@@ -21,13 +22,13 @@
     };
     OPINIONES.forEach(function (o, i) {
       var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Opinión de ' + o.nombre);
-      d.addEventListener('click', function () { ver(i); pausa = true; });
+      d.addEventListener('click', function () { ver(i); seguir(9000); });
       dots.appendChild(d);
     });
     $('#opiniones').hidden = false; ver(0);
-    $('#opiniones').addEventListener('mouseenter', function () { pausa = true; });
-    $('#opiniones').addEventListener('mouseleave', function () { pausa = false; });
-    if (!quieto) setInterval(function () { if (!pausa) ver((actual + 1) % OPINIONES.length); }, 7000);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { if (es[0].isIntersecting) seguir(4000); else clearTimeout(reloj); }, { threshold: .25 }).observe($('#opiniones'));
+    } else seguir(4000);
   }
 
   /* Movimiento: aparición al bajar y, en pantallas táctiles, la tarjeta del centro se enciende */
@@ -118,12 +119,12 @@
   var pop = $('#pop'), vistos = {}, cerrado = 0;
   var MOMENTOS = [
     ['#como', '¿Hiciste la cuenta? Mirá cómo se vería tu web propia. La demo es gratis.'],
-    ['#preguntas', 'Tu demo puede estar lista en 48 horas hábiles. La pedís en un minuto.']
+    ['#opiniones', 'Tu demo puede estar lista en 48 horas hábiles. La pedís en un minuto.']
   ];
   $('#pop-x').addEventListener('click', function () { pop.hidden = true; cerrado++; });
   $('#pop-demo').addEventListener('click', function () { pop.hidden = true; cerrado = 2; });
   addEventListener('scroll', function () {
-    if ($('#demo').getBoundingClientRect().top < innerHeight) { pop.hidden = true; return; }
+    if ($('#funnel').getBoundingClientRect().top < innerHeight * 0.75) { pop.hidden = true; return; }
     if (cerrado >= 2 || !banner.hidden) return;
     MOMENTOS.forEach(function (m) {
       if (!vistos[m[0]] && $(m[0]).getBoundingClientRect().top < innerHeight * 0.6) {
