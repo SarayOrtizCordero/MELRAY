@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "ProfessionalService"], "@id": "https://www.melraysystems.com/#melray", "name": "Melray", "url": "https://www.melraysystems.com/", "logo": "https://www.melraysystems.com/assets/logo-llama-640.png", "image": "https://www.melraysystems.com/assets/og.jpg", "description": "Estudio de diseño web para alojamientos turísticos y propiedades en alquiler o venta.", "telephone": "+34644888144", "email": "melray@melraysystems.com", "sameAs": ["https://www.instagram.com/melray.systems/"], "areaServed": ["Argentina", "España", "Latinoamérica"], "availableLanguage": "es", "knowsAbout": ["diseño web para hoteles", "web para cabañas", "reservas directas", "SEO", "GEO"], "makesOffer": [{"@type": "Offer", "price": 770, "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Web esencial para alojamientos", "description": "Una página interactiva de hasta 7 secciones, lista en hasta 15 días."}}, {"@type": "Offer", "price": 1290, "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": "Web completa para alojamientos", "description": "Hasta 10 páginas, reservas o solicitud de visita, SEO y GEO, lista en hasta 30 días."}}]}, {"@type": "WebSite", "url": "https://www.melraysystems.com/", "name": "Melray", "inLanguage": "es", "publisher": {"@id": "https://www.melraysystems.com/#melray"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿La demo tiene costo?", "acceptedAnswer": {"@type": "Answer", "text": "No. En 48 horas hábiles te mostramos gratis cómo quedaría tu web, y con eso decidís si la armamos juntos."}}, {"@type": "Question", "name": "¿En cuánto tiempo puedo tener mi web?", "acceptedAnswer": {"@type": "Answer", "text": "La demo, en 48 horas hábiles. La web esencial puede estar publicada en hasta 15 días y la completa en hasta 30, para que empiece a trabajar en esta temporada."}}, {"@type": "Question", "name": "¿Cómo se complementa con Booking y Airbnb?", "acceptedAnswer": {"@type": "Answer", "text": "Las OTAs te ayudan a que te descubran. Tu web muestra todo tu alojamiento y recibe consultas sin comisión, así cada vez dependés menos de ellas."}}, {"@type": "Question", "name": "Ya tengo una web. ¿La pueden renovar?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La renovamos para que se use cómoda en el celular, con tus datos al día y un botón claro para consultar o reservar. En la demo la podés comparar con la de hoy."}}, {"@type": "Question", "name": "¿Cuánto tiempo mío necesita?", "acceptedAnswer": {"@type": "Answer", "text": "Nos pasás el material y del resto nos encargamos. Vos revisás en cada tanda de ajustes."}}, {"@type": "Question", "name": "¿Puedo pedir cambios?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Primero ves la demo y después tenés 2 tandas de ajustes en la esencial y 3 en la completa."}}, {"@type": "Question", "name": "¿Puedo conectar mi motor de reservas?", "acceptedAnswer": {"@type": "Answer", "text": "En la completa conectamos tu motor de reservas o Stripe, si la herramienta lo permite. Lo revisamos antes de empezar."}}, {"@type": "Question", "name": "¿Voy a poder cambiar precios y fotos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En la completa los cambiás vos desde tu panel, junto con las fotos y los textos. En la esencial los actualizamos nosotros con el mantenimiento opcional."}}]}]}</script>
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="/css/venta.css?v=8">
+<link rel="stylesheet" href="/css/venta.css?v=9">
 </head>
 <body>
 
@@ -187,7 +187,7 @@
       <p class="elegido" id="elegido" hidden></p>
       <label>Tu nombre<input name="nombre" autocomplete="name"></label>
       <label>Nombre de tu propiedad<input name="negocio" autocomplete="organization"></label>
-      <label>WhatsApp<input name="telefono" type="tel" autocomplete="tel"></label>
+      <div class="wa-campo"><label for="tel">WhatsApp</label><div class="wa-fila"><select name="codigo" id="codigo" aria-label="Código de país" autocomplete="tel-country-code"><option value="54">+54 Argentina</option></select><input id="tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Número con área"></div></div>
       <label>Correo<input name="email" type="email" autocomplete="email"></label>
       <label>Instagram, web o enlace a tus fotos y videos<input name="instagram"></label>
       <label class="hp" aria-hidden="true">No completar<input name="empresa_web" tabindex="-1" autocomplete="off"></label>
@@ -227,7 +227,7 @@
   <div class="pop-b"><a class="btn btn--s" href="#demo" id="pop-demo">Quiero mi demo</a><a class="pop-wa" href="https://wa.me/34644888144?text=Hola%2C%20quiero%20mi%20demo" target="_blank" rel="noopener">Ir al chat</a></div>
 </aside>
 <button type="button" class="ck-link" id="ck-open">Preferencias de cookies</button>
-<script src="/js/venta.js?v=4"></script>
+<script src="/js/venta.js?v=5"></script>
 <script src="/js/menu.js?v=4"></script>
 </body>
 </html>

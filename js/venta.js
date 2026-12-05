@@ -59,6 +59,23 @@
   ['#c-noches', '#c-precio', '#c-com'].forEach(function (s) { if ($(s)) $(s).addEventListener('input', calc); });
   calc();
 
+  /* Códigos de país del WhatsApp: los más usados arriba y después todos, en orden alfabético */
+  var PAISES = 'AF93 AL355 DE49 AD376 AO244 AI1264 AG1268 SA966 DZ213 AR54 AM374 AW297 AU61 AT43 AZ994 BS1242 BD880 BB1246 BH973 BE32 BZ501 BJ229 BM1441 BY375 BO591 BA387 BW267 BR55 BN673 BG359 BF226 BI257 BT975 CV238 KH855 CM237 CA1 QA974 TD235 CL56 CN86 CY357 CO57 KM269 CG242 CD243 KP850 KR82 CI225 CR506 HR385 CU53 CW599 DK45 DM1767 EC593 EG20 SV503 AE971 ER291 SK421 SI386 ES34 US1 EE372 SZ268 ET251 PH63 FI358 FJ679 FR33 GA241 GM220 GE995 GH233 GI350 GD1473 GR30 GL299 GP590 GU1671 GT502 GF594 GG44 GN224 GQ240 GW245 GY592 HT509 HN504 HK852 HU36 IN91 ID62 IQ964 IR98 IE353 IS354 KY1345 CK682 FO298 FK500 MH692 SB677 TC1649 VG1284 VI1340 IL972 IT39 JM1876 JP81 JE44 JO962 KZ7 KE254 KG996 KI686 KW965 LA856 LS266 LV371 LB961 LR231 LY218 LI423 LT370 LU352 MO853 MK389 MG261 MY60 MW265 MV960 ML223 MT356 MA212 MQ596 MU230 MR222 MX52 FM691 MD373 MC377 MN976 ME382 MS1664 MZ258 MM95 NA264 NR674 NP977 NI505 NE227 NG234 NO47 NC687 NZ64 OM968 NL31 PK92 PW680 PS970 PA507 PG675 PY595 PE51 PF689 PL48 PT351 PR1787 GB44 CF236 CZ420 DO1809 RE262 RW250 RO40 RU7 WS685 AS1684 KN1869 SM378 PM508 VC1784 LC1758 ST239 SN221 RS381 SC248 SL232 SG65 SX1721 SY963 SO252 LK94 ZA27 SD249 SS211 SE46 CH41 SR597 TH66 TW886 TZ255 TJ992 TL670 TG228 TO676 TT1868 TN216 TM993 TR90 TV688 UA380 UG256 UY598 UZ998 VU678 VA39 VE58 VN84 YE967 DJ253 ZM260 ZW263'.split(' ').map(function (x) { return { iso: x.slice(0, 2), cod: x.slice(2) }; });
+  var sel = $('#codigo');
+  if (sel) {
+    var nombres = window.Intl && Intl.DisplayNames ? new Intl.DisplayNames(['es'], { type: 'region' }) : null;
+    PAISES.forEach(function (p) { p.nombre = nombres ? nombres.of(p.iso) : p.iso; });
+    var TOP = ['AR', 'ES', 'UY', 'CL', 'MX', 'CO', 'PE', 'PY', 'BO', 'EC', 'BR', 'US'];
+    var region = ((navigator.language || '').split('-')[1] || '').toUpperCase();
+    var elegido = TOP.indexOf(region) > -1 && region !== 'US' ? region : 'AR';
+    var opcion = function (p) { var o = new Option('+' + p.cod + ' ' + p.nombre, p.cod); o.setAttribute('data-iso', p.iso); return o; };
+    var grupo = function (titulo, lista) { var g = document.createElement('optgroup'); g.label = titulo; lista.forEach(function (p) { g.appendChild(opcion(p)); }); sel.appendChild(g); };
+    sel.textContent = '';
+    grupo('Más usados', TOP.map(function (i) { return PAISES.filter(function (p) { return p.iso === i; })[0]; }));
+    grupo('Todos los países', PAISES.slice().sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); }));
+    sel.querySelector('[data-iso="' + elegido + '"]').selected = true;
+  }
+
   var form = $('#funnel'), step = 1, ans = {}, plan = '';
   function go(n) {
     step = n;
@@ -85,7 +102,7 @@
     }
     err.textContent = ''; $('#enviar').disabled = true;
     var detalle = 'Propiedad: ' + v('negocio') + ' · Tiene: ' + (ans.tipo || '-') + ' · Web hoy: ' + (ans.web || '-') + ' · Quiere consultas: ' + (ans.cuando || '-') + (plan ? ' · Plan que miró: ' + plan : '') + ' · Novedades por correo: ' + (form.elements.novedades.checked ? 'SÍ, aceptó' : 'no');
-    var data = { origen: 'demo', nombre: v('nombre'), negocio: v('negocio'), telefono: v('telefono'), email: v('email'), instagram: v('instagram'), web: '', detalle: detalle, empresa_web: v('empresa_web') };
+    var data = { origen: 'demo', nombre: v('nombre'), negocio: v('negocio'), telefono: v('telefono').charAt(0) === '+' ? v('telefono') : '+' + v('codigo') + ' ' + v('telefono'), email: v('email'), instagram: v('instagram'), web: '', detalle: detalle, empresa_web: v('empresa_web') };
     var ctrl = new AbortController(), t = setTimeout(function () { ctrl.abort(); }, 10000);
     fetch('/api/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ctrl.signal })
       .then(function (r) { return r.ok; }).catch(function () { return false; })
