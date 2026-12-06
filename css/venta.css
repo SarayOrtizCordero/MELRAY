@@ -292,3 +292,18 @@ body.bajo .burger{visibility:visible;width:44px;flex-basis:44px}
 .wa-fila input{flex:1;min-width:0;margin:0}
 .wa-campo{margin-bottom:14px}
 #funnel fieldset{min-width:0}.wa-fila select{width:38%}.wa-fila input{width:auto}
+
+/* Validación en vivo del formulario de la demo */
+#funnel .campo-v{display:block;margin-bottom:14px}
+#funnel .campo-v input,#funnel .campo-ig input,#funnel .wa-fila input{transition:border-color .15s,box-shadow .15s}
+#funnel .bad input,#funnel .bad select{border-color:var(--red);box-shadow:0 0 0 3px rgba(223,51,20,.12);background:#fff6f3}
+#funnel .ok input,#funnel .ok select{border-color:#1f8a4c;box-shadow:0 0 0 3px rgba(31,138,76,.12)}
+#funnel .msg{display:block;min-height:0;margin-top:6px;font-size:13px;font-weight:500;line-height:1.35;color:var(--mu)}
+#funnel .bad .msg{color:var(--red)}
+#funnel .ok .msg{color:#1f8a4c}
+.campo-ig{margin-bottom:14px}
+.campo-ig>label{display:block;margin:0}
+.ig-tipo{display:flex;gap:8px;margin:8px 0 2px}
+.ig-tipo button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.ig-tipo button.on{border-color:var(--red);background:#fdf1e2;color:var(--red)}
+.campo-ig input{margin-top:8px}

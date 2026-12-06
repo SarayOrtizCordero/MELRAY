@@ -93,12 +93,79 @@
   $('#back').addEventListener('click', function () { go(step - 1); });
   document.querySelectorAll('[data-plan]').forEach(function (a) { a.addEventListener('click', function () { plan = a.getAttribute('data-plan'); var el = $('#elegido'); el.textContent = 'Elegiste la opción: ' + plan; el.hidden = false; }); });
 
+  /* Validación en vivo: cada casilla se pone roja o verde mientras se escribe */
+  var ig = $('#ig'), igModo = 'ig';
+  var IG_AYUDA = 'Tu usuario, por ejemplo @tuhotel';
+  var URL_AYUDA = 'Por ejemplo https://tuweb.com o el enlace a tus fotos';
+  var IG_RE = /^@[A-Za-z0-9._]{2,30}$/, URL_RE = /^https?:\/\/[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/i;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+  var TYPOS = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gamil.com': 'gmail.com', 'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlok.com': 'outlook.com', 'yaho.com': 'yahoo.com', 'yahoo.con': 'yahoo.com' };
+  function fijarIg() {
+    var v = ig.value;
+    if (igModo === 'ig') {
+      if (/^https?:\/\//i.test(v) || /instagram\.com\//i.test(v)) { igModo = 'url'; marcarModo(); v = /^https?:\/\//i.test(v) ? v : 'https://' + v; }
+      else v = '@' + v.replace(/^@+/, '').replace(/\s/g, '');
+    }
+    if (igModo === 'url') v = /^https?:\/\//i.test(v) ? v.replace(/\s/g, '') : 'https://' + v.replace(/^h?t?t?p?s?:?\/?\/?/i, '').replace(/\s/g, '');
+    if (v !== ig.value) ig.value = v;
+  }
+  function marcarModo() { document.querySelectorAll('.ig-tipo button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === igModo); }); }
+  var CAMPOS = [
+    { el: form.elements.nombre, live: false, test: function (v) { return v.length >= 2 ? '' : 'Escribí tu nombre.'; }, ok: 'Listo' },
+    { el: form.elements.negocio, live: false, test: function (v) { return v.length >= 2 ? '' : 'Escribí el nombre de tu propiedad.'; }, ok: 'Listo' },
+    { el: form.elements.telefono, live: true, test: function (v) {
+        var d = v.replace(/\D/g, '');
+        if (/[^\d\s()+\-.]/.test(v)) return 'Solo números, sin letras.';
+        return d.length >= 6 && d.length <= 14 ? '' : 'Revisá el número: tiene que llevar el código de área y entre 6 y 14 dígitos.';
+      }, ok: 'Número válido' },
+    { el: form.elements.email, live: true, test: function (v) {
+        if (!EMAIL_RE.test(v)) return v.indexOf('@') < 0 ? 'Falta el @ y el dominio, por ejemplo nombre@gmail.com' : 'El correo está incompleto, por ejemplo nombre@gmail.com';
+        var t = TYPOS[v.split('@')[1].toLowerCase()];
+        return t ? '¿Quisiste decir @' + t + '?' : '';
+      }, ok: 'Correo válido' },
+    { el: ig, live: true, test: function (v) {
+        if (igModo === 'ig') return IG_RE.test(v) ? '' : (v.length <= 1 ? 'Escribí tu usuario de Instagram después del @.' : 'El usuario solo lleva letras, números, puntos o guiones bajos.');
+        return URL_RE.test(v) ? '' : 'Escribí el enlace completo, por ejemplo https://tuweb.com';
+      }, ok: 'Listo' }
+  ];
+  CAMPOS.forEach(function (c) {
+    c.wrap = c.el.closest('.campo-ig, .wa-campo') || c.el.parentNode;
+    if (c.wrap.tagName === 'LABEL') c.wrap.classList.add('campo-v');
+    c.msg = document.createElement('small'); c.msg.className = 'msg'; c.msg.setAttribute('aria-live', 'polite');
+    c.wrap.appendChild(c.msg); c.tocado = false;
+    c.el.addEventListener('blur', function () { c.tocado = true; pintar(c); });
+    c.el.addEventListener('input', function () {
+      if (c.el === ig) fijarIg();
+      if (c.live && c.el.value.trim().replace(/^[@]|^https?:\/\//i, '')) c.tocado = true;
+      pintar(c);
+    });
+  });
+  CAMPOS[2].el.parentNode.querySelector('select').addEventListener('change', function () { if (CAMPOS[2].tocado) pintar(CAMPOS[2]); });
+  function pintar(c) {
+    var malo = c.test(c.el.value.trim());
+    c.wrap.classList.toggle('bad', c.tocado && !!malo);
+    c.wrap.classList.toggle('ok', c.tocado && !malo);
+    c.msg.textContent = !c.tocado ? (c.el === ig ? (igModo === 'ig' ? IG_AYUDA : URL_AYUDA) : '') : (malo ? malo : '✓ ' + c.ok);
+    c.el.setAttribute('aria-invalid', c.tocado && malo ? 'true' : 'false');
+    return !malo;
+  }
+  CAMPOS[4].msg.textContent = IG_AYUDA;
+  document.querySelectorAll('.ig-tipo button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      igModo = b.getAttribute('data-t'); ig.value = igModo === 'ig' ? '@' : 'https://'; marcarModo();
+      ig.setAttribute('inputmode', 'url'); CAMPOS[4].tocado = false; pintar(CAMPOS[4]); ig.focus();
+      var n = ig.value.length; try { ig.setSelectionRange(n, n); } catch (e) {}
+    });
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = function (n) { return form.elements[n].value.trim(); };
-    var err = $('#err');
-    if (!v('nombre') || !v('negocio') || !v('telefono') || !v('instagram') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) {
-      err.textContent = 'Completá tu nombre, el de tu propiedad, WhatsApp, un correo válido y tu Instagram, web o enlace a tus fotos y videos.'; return;
+    var err = $('#err'), primero = null;
+    CAMPOS.forEach(function (c) { c.tocado = true; if (!pintar(c) && !primero) primero = c; });
+    if (primero) {
+      err.textContent = 'Revisá las casillas en rojo para poder enviar tu demo.';
+      primero.el.scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' }); primero.el.focus({ preventScroll: true }); return;
     }
     err.textContent = ''; $('#enviar').disabled = true;
     var detalle = 'Propiedad: ' + v('negocio') + ' · Tiene: ' + (ans.tipo || '-') + ' · Web hoy: ' + (ans.web || '-') + ' · Quiere consultas: ' + (ans.cuando || '-') + (plan ? ' · Plan que miró: ' + plan : '') + ' · Novedades por correo: ' + (form.elements.novedades.checked ? 'SÍ, aceptó' : 'no');
