@@ -5,7 +5,7 @@
 ## Servicios y precios
 - Web esencial: 770 USD. Una página interactiva de hasta 7 secciones, botón de reserva o consulta, WhatsApp, mapa, SEO. Hasta 15 días.
 - Web completa: 1290 USD. Hasta 10 páginas, diseño a medida, reservas o solicitud de visita, conexión con motor de reservas o Stripe si lo permiten, panel para fotos, textos y precios, SEO y GEO. Hasta 30 días.
-- Web a medida: Desde 1900 USD, a cotizar. Todo lo de la completa, más recorridos 3D y animaciones avanzadas, varios idiomas, CRM para seguir consultas y reservas y asistente de WhatsApp.
+- Web a medida: Desde 1900 USD, a cotizar. Todo lo de la completa, más recorridos 3D y animaciones avanzadas, varios idiomas, CRM para seguir consultas y reservas y agente de IA en WhatsApp.
 - Mantenimiento opcional: 57 USD por cambio o 77 USD al mes con 2 cambios.
 
 ## Cómo trabaja
