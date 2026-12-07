@@ -175,7 +175,7 @@
       .then(function (r) { return r.ok; }).catch(function () { return false; })
       .then(function (ok) {
         clearTimeout(t); form.hidden = true;
-        if (ok) { $('#ok').hidden = false; return; }
+        if (ok) { $('#ok').hidden = false; if (window.melrayEvento) window.melrayEvento('Lead'); return; }
         $('#wa').href = 'https://wa.me/34644888144?text=' + encodeURIComponent('Hola, soy ' + data.nombre + '. Quiero mi demo para ' + data.negocio + '. ' + detalle + '. Instagram, web o fotos: ' + (data.instagram || '-') + '. Correo: ' + data.email);
         $('#fallback').hidden = false;
       });
